@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgriMart - Seeds & Tools Marketplace</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-top">
+        <div class="header-top-inner">
+          <span><i class="fas fa-phone-alt"></i> +91 98765 43210</span
+          ><span><i class="fas fa-envelope"></i> support@agrimart.com</span
+          ><span><i class="fas fa-truck"></i> Free Delivery above ₹500</span>
+        </div>
+      </div>
+      <div class="header-main">
+        <div class="header-container">
+          <div class="logo" onclick="nav('home')">
+            <i class="fas fa-leaf"></i>
+            <div class="logo-text">
+              <span class="logo-name">AgriMart</span
+              ><span class="logo-tag">Seeds & Tools</span>
+            </div>
+          </div>
+          <nav class="main-nav">
+            <a
+              href="#"
+              onclick="
+                nav('home');
+                return false;
+              "
+              class="nav-link active"
+              data-page="home"
+              ><i class="fas fa-home"></i> Home</a
+            >
+            <a
+              href="#"
+              onclick="
+                nav('shop');
+                return false;
+              "
+              class="nav-link"
+              data-page="shop"
+              ><i class="fas fa-store"></i> Shop</a
+            >
+            <a
+              href="#"
+              onclick="
+                nav('categories');
+                return false;
+              "
+              class="nav-link"
+              data-page="categories"
+              ><i class="fas fa-th-large"></i> Categories</a
+            >
+            <a
+              href="#"
+              onclick="
+                nav('about');
+                return false;
+              "
+              class="nav-link"
+              data-page="about"
+              ><i class="fas fa-info-circle"></i> About</a
+            >
+            <a
+              href="#"
+              onclick="
+                nav('contact');
+                return false;
+              "
+              class="nav-link"
+              data-page="contact"
+              ><i class="fas fa-headset"></i> Contact</a
+            >
+          </nav>
+          <div class="header-actions">
+            <div class="search-bar">
+              <i class="fas fa-search search-icon-left"></i
+              ><input
+                type="text"
+                id="searchInput"
+                placeholder="Search seeds, tools..."
+                onkeypress="if (event.key === 'Enter') doSearch();"
+              /><button class="search-btn" onclick="doSearch()">Search</button>
+            </div>
+            <div class="header-icons">
+              <div class="icon-btn" onclick="nav('cart')">
+                <i class="fas fa-shopping-cart"></i
+                ><span class="cart-badge" id="cartBadge">0</span>
+              </div>
+              <div class="user-icon-wrapper" id="userWrap">
+                <div class="icon-btn" onclick="toggleDD(event)">
+                  <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="user-dropdown" id="userDD"></div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="mobile-toggle"
+            onclick="
+              document.getElementById('mobileNav').classList.toggle('show')
+            "
+          >
+            <i class="fas fa-bars"></i>
+          </div>
+        </div>
+      </div>
+      <div class="mobile-nav" id="mobileNav">
+        <a
+          href="#"
+          onclick="
+            nav('home');
+            closeMob();
+            return false;
+          "
+          ><i class="fas fa-home"></i> Home</a
+        >
+        <a
+          href="#"
+          onclick="
+            nav('shop');
+            closeMob();
+            return false;
+          "
+          ><i class="fas fa-store"></i> Shop</a
+        >
+        <a
+          href="#"
+          onclick="
+            nav('categories');
+            closeMob();
+            return false;
+          "
+          ><i class="fas fa-th-large"></i> Categories</a
+        >
+        <a
+          href="#"
+          onclick="
+            nav('about');
+            closeMob();
+            return false;
+          "
+          ><i class="fas fa-info-circle"></i> About</a
+        >
+        <a
+          href="#"
+          onclick="
+            nav('contact');
+            closeMob();
+            return false;
+          "
+          ><i class="fas fa-headset"></i> Contact</a
+        >
+      </div>
+    </header>
+    <main class="main-content" id="mainContent"></main>
+    <footer class="footer">
+      <div class="footer-wave">
+        <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+          <path
+            d="M0,40 C360,100 720,0 1080,60 C1260,90 1380,50 1440,40 L1440,100 L0,100 Z"
+            fill="#1a3a1a"
+          ></path>
+        </svg>
+      </div>
+      <div class="footer-main">
+        <div class="footer-container">
+          <div class="footer-col">
+            <div class="footer-logo">
+              <i class="fas fa-leaf"></i><span>AgriMart</span>
+            </div>
+            <p class="footer-desc">
+              India's trusted marketplace connecting farmers with quality
+              agricultural supplies.
+            </p>
+            <div class="footer-social">
+              <a href="#" class="social-btn"
+                ><i class="fab fa-facebook-f"></i></a
+              ><a href="#" class="social-btn"><i class="fab fa-twitter"></i></a
+              ><a href="#" class="social-btn"
+                ><i class="fab fa-instagram"></i></a
+              ><a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul class="footer-links">
+              <li>
+                <a
+                  href="#"
+                  onclick="
+                    nav('home');
+                    return false;
+                  "
+                  ><i class="fas fa-chevron-right"></i> Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  onclick="
+                    nav('shop');
+                    return false;
+                  "
+                  ><i class="fas fa-chevron-right"></i> Shop</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  onclick="
+                    nav('about');
+                    return false;
+                  "
+                  ><i class="fas fa-chevron-right"></i> About</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  onclick="
+                    nav('contact');
+                    return false;
+                  "
+                  ><i class="fas fa-chevron-right"></i> Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Categories</h4>
+            <ul class="footer-links">
+              <li>
+                <a
+                  href="#"
+                  onclick="
+                    nav('shop', { category: 'seeds' });
+                    return false;
+                  "
+                  ><i class="fas fa-chevron-right"></i> Seeds</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  onclick="
+                    nav('shop', { category: 'tools' });
+                    return false;
+                  "
+                  ><i class="fas fa-chevron-right"></i> Tools</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  onclick="
+                    nav('shop', { category: 'fertilizers' });
+                    return false;
+                  "
+                  ><i class="fas fa-chevron-right"></i> Fertilizers</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  onclick="
+                    nav('shop', { category: 'equipment' });
+                    return false;
+                  "
+                  ><i class="fas fa-chevron-right"></i> Equipment</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <div class="footer-contact">
+              <div class="contact-row">
+                <i class="fas fa-map-marker-alt"></i
+                ><span>123 Agri Road, New Delhi</span>
+              </div>
+              <div class="contact-row">
+                <i class="fas fa-phone-alt"></i><span>+91 98765 43210</span>
+              </div>
+              <div class="contact-row">
+                <i class="fas fa-envelope"></i><span>support@agrimart.com</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-bottom-inner">
+          <p>
+            &copy; 2024 AgriMart. Made with
+            <i class="fas fa-heart" style="color: #e53935"></i> for Indian
+            Farmers
+          </p>
+          <div class="footer-bottom-links">
+            <a href="#">Privacy</a><a href="#">Terms</a
+            ><a href="#">Refund Policy</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <div class="toast-container" id="toastContainer"></div>
+    <div class="loading-overlay" id="loadingOverlay">
+      <div class="loader">
+        <div class="leaf-spin"><i class="fas fa-leaf"></i></div>
+        <p>Loading...</p>
+      </div>
+    </div>
+    <script src="/js/app.js"></script>
+  </body>
+</html>
